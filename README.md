@@ -1,6 +1,6 @@
 # acval
 
-Apache Configuration Validator — **v1.1**
+Apache Configuration Validator — **v1.1.0**
 
 Apache `httpd.conf`와 `Include`된 파일들을 읽어, 설정 지시자를 파일·섹션(Directory, VirtualHost 등) 계층별 표로 정리해 보여주는 도구입니다. 이 저장소에는 실행 파일(`acval.jar`)만 있습니다.
 
@@ -35,7 +35,7 @@ java -jar acval.jar -f /etc/httpd/conf/httpd.conf -s -p 8080
 | `-p`, `--port` | 서버 포트 (기본 `8080`) |
 | `-o`, `--output` | 서버 모드에서도 콘솔에 출력 |
 | `-d`, `--debug` | 디버그 로그 |
-| `-twk`, `-twv` | v1.0 호환용, 무시됨 |
+| `-twk`, `-twv` | v1.0.0 호환용, 무시됨 |
 
 ## 출력 예
 ```
@@ -64,12 +64,12 @@ java -jar acval.jar -f /etc/httpd/conf/httpd.conf -s -p 8080
 ## 버전
 | 버전 | 날짜 | 내용 |
 |---|---|---|
-| v1.1 | 2026-11-30 | Java 5 지원, Jetty 제거, HTML 이스케이프, 서버 기본 `127.0.0.1:8080`, Include 와일드카드, 크래시 수정 |
-| v1.0 | 2016-08-04 | 최초 배포 (Java 6 이상, Jetty 내장, 서버 기본 `0.0.0.0:80`) |
+| v1.1.0 | 2026-11-30 | Java 5 지원, Jetty 제거, HTML 이스케이프, 서버 기본 `127.0.0.1:8080`, Include 와일드카드, 크래시 수정 |
+| v1.0.0 | 2016-08-04 | 최초 배포 (Java 6 이상, Jetty 내장, 서버 기본 `0.0.0.0:80`) |
 
-이전 버전 jar는 [Releases](https://github.com/sarcio/acval/releases) 또는 `v1.0` 태그에서 받을 수 있습니다.
+이전 버전 jar는 [Releases](https://github.com/sarcio/acval/releases) 또는 `v1.0.0` 태그에서 받을 수 있습니다.
 
-### v1.0에서 바뀐 동작
+### v1.0.0에서 바뀐 동작
 - 서버 기본값이 `0.0.0.0:80`에서 `127.0.0.1:8080`으로 바뀌었습니다.
 - 진행 메시지가 stderr로 나갑니다.
-- 알 수 없는 옵션이나 `-t tomcat`은 오류로 종료합니다(v1.0은 무시하거나 아무 동작 없이 종료).
+- 알 수 없는 옵션이나 `-t tomcat`은 오류로 종료합니다(v1.0.0은 무시하거나 아무 동작 없이 종료).
