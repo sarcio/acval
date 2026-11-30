@@ -1,6 +1,6 @@
 # acval
 
-Apache Configuration Validator — **v1.1.2**
+Apache Configuration Validator (v1.1.2)
 
 Apache `httpd.conf`와 `Include`된 파일들을 읽어, 설정 지시자를 파일, 섹션(Directory, VirtualHost 등) 계층별 표로 정리해 보여주는 도구입니다. 이 저장소에는 실행 파일(`acval.jar`)만 있습니다.
 
@@ -79,7 +79,7 @@ java -jar acval.jar -f copy/httpd.conf --include-fallback
 | v1.1.0 | 2026-11-30 | Java 5 지원, Jetty 제거, HTML 이스케이프, 서버 기본 `127.0.0.1:8080`, Include 와일드카드, 크래시 수정 |
 | v1.0.0 | 2016-08-04 | 최초 배포 (Java 6 이상, Jetty 내장, 서버 기본 `0.0.0.0:80`) |
 
-이전 버전 jar는 [Releases](https://github.com/sarcio/acval/releases) 또는 `v1.0.0` 태그에서 받을 수 있습니다.
+변경 내역은 [RELEASE_NOTES.md](RELEASE_NOTES.md)에 있습니다. 이전 버전의 jar는 [Releases](https://github.com/sarcio/acval/releases)와 버전별 태그에서 받을 수 있습니다.
 
 ### v1.0.0에서 바뀐 동작
 - 서버 기본값이 `0.0.0.0:80`에서 `127.0.0.1:8080`으로 바뀌었습니다.
