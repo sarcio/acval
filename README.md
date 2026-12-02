@@ -1,6 +1,6 @@
 # acval
 
-Apache Configuration Validator (v1.1.2)
+Apache Configuration Validator (v1.1.3)
 
 Apache HTTP Server의 `httpd.conf`와 포함된 설정 파일을 읽어 지시자를 파일과 섹션 계층별 표로 보여주는 도구입니다.
 
@@ -53,13 +53,15 @@ java -jar acval.jar -f /etc/httpd/conf/httpd.conf -s -p 8080
 
 ### 다른 서버의 설정 분석
 
-상대 경로 `Include`(예: `Include conf.d/*.conf`)는 httpd와 같게 `ServerRoot` 기준으로 찾습니다. 설정 파일을 다른 PC로 복사해 와서 분석하면 `ServerRoot`(예: `/etc/httpd`)가 그 PC에 없어 Include된 파일을 못 찾고 경고만 나올 수 있습니다. 이때 `--include-fallback`을 주면 httpd.conf가 있는 폴더와 그 상위 폴더를 기준으로도 찾습니다. `ServerRoot`가 없는 설정은 옵션 없이도 이렇게 찾습니다. 예를 들어 `Include conf.d/*.conf`라면 httpd.conf와 같은 폴더에 `conf.d/`를 두면 됩니다.
+상대 경로 `Include`(예: `Include conf.d/*.conf`)는 httpd와 같게 `ServerRoot` 기준으로 찾습니다. 설정 파일을 다른 PC로 복사해 와서 `ServerRoot`(예: `/etc/httpd`)가 그 PC에 없으면, 복사본으로 보고 httpd.conf가 있는 폴더와 그 상위 폴더를 기준으로 찾습니다. `ServerRoot`가 없는 설정도 같습니다. `Include /etc/httpd/conf.d/*.conf`처럼 원래 `ServerRoot` 아래를 가리키는 절대 경로도 그 경로에 파일이 없으면 복사본에서 찾습니다. 예를 들어 원래 서버의 `/etc/httpd/conf/httpd.conf`와 `/etc/httpd/conf.d/`를 같은 구조로 복사하면 됩니다.
+
+분석하는 PC에도 같은 `ServerRoot` 폴더가 있으면(그 PC에 httpd가 설치된 경우) httpd와 같게 그 폴더에서만 찾습니다. 이때 복사본 폴더에서 찾으려면 `--include-fallback`을 줍니다.
 
 ```text
-copy/httpd.conf
+copy/conf/httpd.conf
 copy/conf.d/*.conf
 
-java -jar acval.jar -f copy/httpd.conf --include-fallback
+java -jar acval.jar -f copy/conf/httpd.conf
 
 ```
 
@@ -75,7 +77,7 @@ java -jar acval.jar -f copy/httpd.conf --include-fallback
 | `-b`, `--bind` | 서버 바인딩 주소 (기본 `127.0.0.1`) |
 | `-p`, `--port` | 서버 포트 (기본 `8080`) |
 | `-o`, `--output` | 서버 모드에서도 콘솔에 출력 |
-| `--include-fallback` | 상대 경로 Include를 `ServerRoot`에서 못 찾으면 httpd.conf가 있는 폴더와 그 상위 폴더 기준으로도 찾음 |
+| `--include-fallback` | `ServerRoot` 폴더가 분석하는 PC에 있어도, 거기서 못 찾은 Include를 httpd.conf가 있는 폴더와 그 상위 폴더 기준으로도 찾음. `ServerRoot` 폴더가 없으면 옵션 없이도 이렇게 찾음 |
 | `-d`, `--debug` | 디버그 로그 |
 | `-twk`, `-twv` | v1.0.0 호환용, 무시됨 |
 
@@ -116,6 +118,7 @@ java -jar acval.jar -f copy/httpd.conf --include-fallback
 
 | 버전 | 날짜 | 내용 |
 |---|---|---|
+| v1.1.3 | 2026-12-02 | 다른 서버에서 복사한 설정에서 `--include-fallback` 없이 상대 경로 Include를 찾고, 원래 ServerRoot 아래의 절대 경로 Include도 찾음 |
 | v1.1.2 | 2026-11-30 | 심볼릭 링크 순환 중복 출력, 서버 시작 실패 시 크래시, 줄 이음 표시 수정. ServerRoot 없을 때 상위 폴더 탐색, 와일드카드 숨김 파일 제외, 디버그 로그 stderr |
 | v1.1.1 | 2026-11-30 | Include는 ServerRoot 기준(폴더 기준은 `--include-fallback`), 값 따옴표 원문 표시, 잘못된 와일드카드 크래시와 표시 누락 수정 |
 | v1.1.0 | 2026-11-30 | Java 5 지원, Jetty 제거, HTML 이스케이프, 서버 기본 `127.0.0.1:8080`, Include 와일드카드, 크래시 수정 |

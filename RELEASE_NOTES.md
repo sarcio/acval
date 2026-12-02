@@ -2,6 +2,20 @@
 
 각 버전의 실행 파일은 같은 이름의 태그와 [Releases](https://github.com/sarcio/acval/releases)에 있습니다. 버전 번호는 버그 수정이면 끝자리, 기능이나 동작이 바뀌면 가운데 자리를 올립니다.
 
+## v1.1.3 (2026-12-02)
+
+다른 서버에서 복사해 온 설정을 분석할 때 Include된 파일을 찾지 못하던 문제를 고쳤습니다.
+
+### Fixed
+- `ServerRoot`(예: `/etc/httpd`)가 분석하는 PC에 없으면 상대 경로 `Include`를 찾지 못하던 문제. `IncludeOptional conf.d/*.conf`는 경고도 없이 통째로 빠졌습니다. 이제 복사본으로 보고 `--include-fallback` 없이도 httpd.conf 폴더와 그 상위 폴더에서 찾습니다.
+- `Include /etc/httpd/conf.d/*.conf`처럼 원래 `ServerRoot` 아래를 가리키는 절대 경로를 복사본에서 찾지 못하던 문제. 그 경로에 파일이 없으면 `ServerRoot` 부분을 복사본 폴더로 바꿔 찾습니다(`--include-fallback`을 줘도 같습니다).
+- `ServerRoot` 폴더가 분석하는 PC에 있으면 이전과 같이 그 폴더에서만 찾고, `--include-fallback`을 주면 복사본 폴더에서도 찾습니다. `ServerRoot` 밖의 절대 경로는 이전과 같이 경고합니다.
+
+### Tested
+- `tests/run-tests.sh` 통과(복사한 설정의 상대 경로, 절대 경로 Include 검증 3건 추가. 새 검증 중 2건은 v1.1.2에서 실패)
+- 실제 Java 5(`tests/java5/verify.sh`) 통과
+- RHEL 계열(`conf.modules.d`, `conf.d`)과 Debian 계열(`mods-enabled`, `sites-enabled`, `conf-enabled`) 구조를 복사한 샘플로 확인
+
 ## v1.1.2 (2026-11-30)
 
 안정성과 Apache 호환성 수정.
