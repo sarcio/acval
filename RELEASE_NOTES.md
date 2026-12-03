@@ -2,6 +2,24 @@
 
 각 버전의 실행 파일은 같은 이름의 태그와 [Releases](https://github.com/sarcio/acval/releases)에 있습니다. 버전 번호는 버그 수정이면 끝자리, 기능이나 동작이 바뀌면 가운데 자리를 올립니다.
 
+## v1.1.4 (2026-12-03)
+
+LENA처럼 시작 스크립트(`env.sh`)가 정하는 `${INSTALL_PATH}` 같은 변수를 쓰는 설정에서 Include를 찾지 못하던 문제를 고쳤습니다.
+
+### Added
+- `Define NAME 값`과 `${NAME}` 치환. `Undefine`도 처리합니다.
+- 시작 스크립트 변수: httpd.conf 근처의 `env.sh`(LENA, 이어서 `bin/customenv.sh`), `envvars`(Debian, Ubuntu), `bin/envvars`(Apache 빌드)를 자동으로 읽어 `${변수}`를 치환합니다. `${변수}`는 `Define`, 시작 스크립트, 실행한 셸의 환경 변수 순서로 찾습니다.
+- `-env`, `--envfile` 옵션: 시작 스크립트 변수 파일을 직접 지정합니다.
+- 끝까지 값을 찾지 못한 `${변수}`를 한 줄 경고로 알려줍니다.
+
+### Changed
+- 다른 서버에서 복사한 설정에서 `ServerRoot` 밖의 절대 경로(LENA의 `${INSTALL_PATH}/conf/extra/*.conf`, `ServerRoot`는 엔진 폴더)가 이 PC에 없으면 경로 뒷부분(`extra/*.conf`)으로 복사본 폴더에서 찾습니다. 이전에는 경고하고 건너뛰었습니다.
+
+### Tested
+- `tests/run-tests.sh` 통과(LENA 형식 샘플, `Define`, `-env`, 정의되지 않은 변수 검증 10건 추가)
+- LENA 형식 샘플(`tests/data-lena`)은 Ubuntu 24.04 apache2와 mod_jk에서 `. env.sh` 뒤 `apache2 -t`로 확인
+- 실제 Java 5(`tests/java5/verify.sh`) 통과
+
 ## v1.1.3 (2026-12-02)
 
 다른 서버에서 복사해 온 설정을 분석할 때 Include된 파일을 찾지 못하던 문제를 고쳤습니다.
