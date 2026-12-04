@@ -2,6 +2,18 @@
 
 각 버전의 실행 파일은 같은 이름의 태그와 [Releases](https://github.com/sarcio/acval/releases)에 있습니다. 버전 번호는 버그 수정이면 끝자리, 기능이나 동작이 바뀌면 가운데 자리를 올립니다.
 
+## v1.1.5 (2026-12-04)
+
+LENA `env.sh`처럼 시작 스크립트가 명령으로 값을 정하는 변수를 "not defined"로 잘못 알려주던 문제를 고쳤습니다.
+
+### Fixed
+- `export INST_NAME=${LENA_NAME}_`hostname``처럼 명령으로 값을 정하는 변수를 `not defined`로 표시하고 `-env FILE`을 안내하던 문제. 이제 `value not known: ${INST_NAME} (set by a command or another unknown value in env.sh:24, left as written)`처럼 대입한 파일과 줄을 알려줍니다. 명령은 실행하지 않습니다(다른 서버에서 복사한 설정이면 분석하는 PC의 값이 들어가기 때문입니다). 어디에도 대입이 없는 변수만 `not defined`로 알려줍니다.
+
+### Tested
+- `tests/run-tests.sh` 통과(LENA 형식 샘플에 `INST_NAME=${SERVER_ID}_`hostname``과 rotatelogs 파이프 `ErrorLog` 추가, `-env` 파일의 명령 대입 검증 추가)
+- 바꾼 샘플이 Ubuntu 24.04 apache2와 mod_jk의 `apache2 -t`를 `env.sh`를 읽은 뒤 통과하는 것을 확인
+- 실제 Java 5(`tests/java5/verify.sh`) 통과
+
 ## v1.1.4 (2026-12-03)
 
 LENA처럼 시작 스크립트(`env.sh`)가 정하는 `${INSTALL_PATH}` 같은 변수를 쓰는 설정에서 Include를 찾지 못하던 문제를 고쳤습니다.

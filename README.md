@@ -1,6 +1,6 @@
 # acval
 
-Apache Configuration Validator (v1.1.4)
+Apache Configuration Validator (v1.1.5)
 
 Apache HTTP Server의 `httpd.conf`와 포함된 설정 파일을 읽어 지시자를 파일과 섹션 계층별 표로 보여주는 도구입니다.
 
@@ -68,7 +68,7 @@ java -jar acval.jar -f copy/conf/httpd.conf
 
 ### 시작 스크립트 변수
 
-LENA처럼 `Include ${INSTALL_PATH}/conf/extra/httpd-ssl.conf`, `Listen ${SERVICE_PORT}`의 값을 시작 스크립트가 정하는 경우, httpd.conf 폴더의 상위 폴더에 있는 `env.sh`(LENA, 이어서 `bin/customenv.sh`), 같은 폴더의 `env.sh`나 `envvars`(Debian, Ubuntu), 상위 폴더의 `bin/envvars`(Apache 빌드) 중 처음 찾은 파일을 읽습니다. 다른 파일이면 `-env`로 지정합니다. `${변수}`는 파일의 `Define`, 시작 스크립트 변수, 실행한 셸의 환경 변수 순서로 찾고, 어디에도 없으면 그대로 두고 경고합니다. 시작 스크립트는 `export NAME=값`, `${X}`, `${X:-기본값}`, 따옴표, `` `expr ${A} + N` ``만 처리하고, `cd ...; pwd` 같은 명령이나 `if` 블록 안의 값은 쓰지 않습니다.
+LENA처럼 `Include ${INSTALL_PATH}/conf/extra/httpd-ssl.conf`, `Listen ${SERVICE_PORT}`의 값을 시작 스크립트가 정하는 경우, httpd.conf 폴더의 상위 폴더에 있는 `env.sh`(LENA, 이어서 `bin/customenv.sh`), 같은 폴더의 `env.sh`나 `envvars`(Debian, Ubuntu), 상위 폴더의 `bin/envvars`(Apache 빌드) 중 처음 찾은 파일을 읽습니다. 다른 파일이면 `-env`로 지정합니다. `${변수}`는 파일의 `Define`, 시작 스크립트 변수, 실행한 셸의 환경 변수 순서로 찾고, 어디에도 없으면 그대로 두고 경고합니다. 시작 스크립트는 `export NAME=값`, `${X}`, `${X:-기본값}`, 따옴표, `` `expr ${A} + N` ``만 처리하고, `cd ...; pwd`, `` `hostname` `` 같은 명령이나 `if` 블록 안의 값은 실행하거나 짐작하지 않고 그대로 두며, 대입한 파일과 줄을 `value not known` 경고로 알려줍니다.
 
 ```sh
 java -jar acval.jar -f /opt/lena/servers/web01/conf/httpd.conf                  # env.sh 자동
@@ -129,6 +129,7 @@ java -jar acval.jar -f httpd.conf -env env.sh                                   
 
 | 버전 | 날짜 | 내용 |
 |---|---|---|
+| v1.1.5 | 2026-12-04 | 시작 스크립트가 명령(`` `hostname` ``)으로 정하는 변수를 `not defined` 대신 `value not known`과 대입한 파일, 줄로 알려줌 |
 | v1.1.4 | 2026-12-03 | `Define`과 시작 스크립트(`env.sh`, `envvars`)의 `${변수}` 치환, `-env` 옵션, 복사한 설정에서 `ServerRoot` 밖 절대 경로 Include 찾기 |
 | v1.1.3 | 2026-12-02 | 다른 서버에서 복사한 설정에서 `--include-fallback` 없이 상대 경로 Include를 찾고, 원래 ServerRoot 아래의 절대 경로 Include도 찾음 |
 | v1.1.2 | 2026-11-30 | 심볼릭 링크 순환 중복 출력, 서버 시작 실패 시 크래시, 줄 이음 표시 수정. ServerRoot 없을 때 상위 폴더 탐색, 와일드카드 숨김 파일 제외, 디버그 로그 stderr |
